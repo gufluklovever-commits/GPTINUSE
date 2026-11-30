@@ -168,7 +168,7 @@ void SmartGaugeUI::drawSkinDigital(){tft_.drawRoundRect(8,34,304,94,6,MINT);tft_
 void SmartGaugeUI::drawSkinBar(){tft_.drawRoundRect(8,34,304,94,6,MINT);tft_.drawRoundRect(10,36,300,90,5,ORANGE);tft_.setTextColor(MUTED,BG);tft_.setTextSize(1);tft_.setCursor(18,43);tft_.print("REV CONTROL  /  0 - 15000 RPM");tft_.setTextColor(MUTED,BG);tft_.setCursor(240,43);tft_.print("AFR");int x=18,y=68,w=284,h=22;for(int i=0;i<15;i++){uint16_t c=i<7?WHITE:i<10?YELLOW:i<13?ORANGE:RED;int sx=x+i*19;tft_.fillRoundRect(sx,y,16,h,3,(data_.rpm>=i*1000)?c:PANEL2);tft_.drawRoundRect(sx,y,16,h,3,0x7BEF);}tft_.setTextColor(WHITE,BG);tft_.setTextSize(3);tft_.setCursor(18,98);tft_.printf("%5d",data_.rpm);tft_.setTextColor(MINT,BG);tft_.setTextSize(1);tft_.setCursor(220,108);tft_.printf("SHIFT %u",shiftRpm_);}
 void SmartGaugeUI::drawCards(){const int x[3]={8,114,220};for(int i=0;i<3;i++)drawCard(x[i],136,92,68,i);}
 void SmartGaugeUI::drawCard(int x,int y,int w,int h,uint8_t slot){bool sel=slot==selectedCard_;uint16_t edge=sel?ORANGE:MINT;/* transparent card body: let the page background show through */tft_.drawRoundRect(x,y,w,h,5,edge);tft_.drawRoundRect(x+2,y+2,w-4,h-4,4,sel?RED:0x3268);tft_.setTextColor(MUTED);tft_.setTextSize(1);tft_.setCursor(x+7,y+8);tft_.print(itemName(cardItems_[slot]));tft_.setTextColor(WHITE);tft_.setTextSize(2);tft_.setCursor(x+7,y+25);float v=itemValue(cardItems_[slot]);if(cardItems_[slot]==6)tft_.printf("%.2f",v);else if(cardItems_[slot]==1||cardItems_[slot]==4||cardItems_[slot]==5)tft_.printf("%.1f",v);else tft_.printf("%.0f",v);tft_.setTextColor(MINT);tft_.setTextSize(1);tft_.setCursor(x+7,y+51);tft_.print(itemUnit(cardItems_[slot]));tft_.setTextColor(ORANGE);tft_.setCursor(x+w-19,y+8);tft_.print("+");}
-void SmartGaugeUI::drawDtc(){tft_.setTextColor(MINT,BG);tft_.setTextSize(1);tft_.setCursor(10,8);tft_.print("DIAGNOSTIC / TROUBLE CODES");tft_.drawRoundRect(10,34,300,42,5,MINT);tft_.setTextColor(WHITE,BG);tft_.setTextSize(2);tft_.setCursor(20,47);tft_.print(dtcRead_?"SCAN COMPLETE":"READY TO SCAN");tft_.setTextColor(MUTED,BG);tft_.setTextSize(1);tft_.setCursor(20,88);tft_.print("SIMULATED ECU DIAGNOSTIC DATA");tft_.drawRoundRect(10,106,300,66,5,dtcStored_?ORANGE:MINT);tft_.setTextColor(dtcStored_?ORANGE:MINT,BG);tft_.setTextSize(2);tft_.setCursor(22,119);tft_.print(dtcStored_&&dtcRead_?"P0118  /  STORED":"NO ACTIVE CODES");tft_.setTextColor(MUTED,BG);tft_.setTextSize(1);tft_.setCursor(22,150);tft_.print(dtcRead_?"Coolant temperature sensor circuit (demo)":"Press READ to run demo scan");tft_.fillRoundRect(12,179,142,27,5,ORANGE);tft_.fillRoundRect(166,179,142,27,5,RED);tft_.setTextColor(DARK,ORANGE);tft_.setCursor(54,189);tft_.print("READ DTC");tft_.setTextColor(WHITE,RED);tft_.setCursor(207,189);tft_.print("CLEAR");}
+void SmartGaugeUI::drawDtc(){tft_.setTextColor(MINT,BG);tft_.setTextSize(1);tft_.setCursor(10,8);tft_.print("DIAGNOSTIC / TROUBLE CODES");tft_.drawRoundRect(10,34,300,42,5,MINT);tft_.setTextColor(WHITE,BG);tft_.setTextSize(2);tft_.setCursor(20,47);tft_.print(dtcRead_?"SCAN COMPLETE":"READY TO SCAN");tft_.setTextColor(MUTED,BG);tft_.setTextSize(1);tft_.setCursor(20,88);tft_.print("SIMULATED ECU DIAGNOSTIC DATA");tft_.drawRoundRect(10,106,300,66,5,dtcStored_?ORANGE:MINT);tft_.setTextColor(dtcStored_?ORANGE:MINT,BG);tft_.setTextSize(2);tft_.setCursor(22,119);tft_.print(dtcStored_&&dtcRead_?"P0118  /  STORED":"NO ACTIVE CODES");tft_.setTextColor(MUTED,BG);tft_.setTextSize(1);tft_.setCursor(22,150);tft_.print(dtcRead_?"Coolant temperature sensor circuit (demo)":"Press READ to run demo scan");/* transparent DTC action buttons */tft_.drawRoundRect(12,179,142,27,5,ORANGE);tft_.drawRoundRect(166,179,142,27,5,RED);tft_.setTextColor(ORANGE);tft_.setCursor(54,189);tft_.print("READ DTC");tft_.setTextColor(RED);tft_.setCursor(207,189);tft_.print("CLEAR");}
 // Bilinear interpolation over a 4x4 calibration surface. This samples smooth
 // values between the anchor cells instead of snapping to the nearest bin.
 float SmartGaugeUI::sampleMap(const float grid[4][4], float tpsNorm, float rpmNorm) const {
@@ -264,9 +264,9 @@ void SmartGaugeUI::drawSettingRow(int y,const char* label,const char* value,bool
 void SmartGaugeUI::drawAdjustRow(int y,const char* label,const char* value){
   drawSettingRow(y,label,value,false);
   // Large, high-contrast +/- hit targets.
-  tft_.fillRoundRect(232,y+3,32,28,5,PANEL2);tft_.drawRoundRect(232,y+3,32,28,5,ORANGE);
-  tft_.fillRoundRect(270,y+3,38,28,5,PANEL2);tft_.drawRoundRect(270,y+3,38,28,5,MINT);
-  tft_.setTextColor(WHITE,PANEL2);tft_.setTextSize(2);tft_.setCursor(242,y+8);tft_.print("-");tft_.setCursor(281,y+8);tft_.print("+");tft_.setTextSize(1);
+  tft_.drawRoundRect(232,y+3,32,28,5,ORANGE);
+  tft_.drawRoundRect(270,y+3,38,28,5,MINT);
+  tft_.setTextColor(WHITE);tft_.setTextSize(2);tft_.setCursor(242,y+8);tft_.print("-");tft_.setCursor(281,y+8);tft_.print("+");tft_.setTextSize(1);
 }
 void SmartGaugeUI::drawSettings(){
   tft_.setTextColor(MINT,BG);tft_.setTextSize(1);tft_.setCursor(10,8);tft_.print(moreSetup_?"MORE SETUP / ADVANCED OPTIONS":"SETUP / QUICK SETTINGS");tft_.setCursor(11,8);tft_.print(moreSetup_?"MORE SETUP / ADVANCED OPTIONS":"SETUP / QUICK SETTINGS");
@@ -274,7 +274,7 @@ void SmartGaugeUI::drawSettings(){
   if(!moreSetup_){
     snprintf(v,sizeof(v),"SKIN %u / 3",skin_+1);drawAdjustRow(43,"GAUGE SKIN",v);
     snprintf(v,sizeof(v),"%u %%",brightness_);drawAdjustRow(86,"DISPLAY BRIGHTNESS",v);
-    tft_.fillRoundRect(10,135,300,54,7,PANEL);tft_.drawRoundRect(10,135,300,54,7,ORANGE);tft_.drawRoundRect(12,137,296,50,6,MINT);
+    /* transparent MORE SETUP panel */tft_.drawRoundRect(10,135,300,54,7,ORANGE);tft_.drawRoundRect(12,137,296,50,6,MINT);
     tft_.setTextColor(WHITE);tft_.setTextSize(2);tft_.setCursor(91,154);tft_.print("MORE SETUP");
     tft_.setTextColor(MUTED,BG);tft_.setTextSize(1);tft_.setCursor(22,197);tft_.print("SHIFT / WARNINGS / UI COLOR / MORE");
   }else{
@@ -288,7 +288,7 @@ void SmartGaugeUI::drawSettings(){
     tft_.setTextColor(MUTED,BG);tft_.setCursor(84,184);tft_.print("12 NEON UI THEMES");
   }
 }
-void SmartGaugeUI::drawNav(){const char* labels[]={"GAUGE","DTC","SETUP"};for(int i=0;i<3;i++){int x=5+i*105;uint16_t c=(page_==i)?ORANGE:MINT;uint16_t fill=(page_==i)?0x5104:PANEL;tft_.fillRoundRect(x,218,98,19,4,fill);tft_.drawRoundRect(x,218,98,19,4,c);tft_.setTextColor(WHITE);tft_.setTextSize(1);tft_.setCursor(x+34,224);tft_.print(labels[i]);}}
+void SmartGaugeUI::drawNav(){const char* labels[]={"GAUGE","DTC","SETUP"};for(int i=0;i<3;i++){int x=5+i*105;uint16_t c=(page_==i)?ORANGE:MINT;tft_.drawRoundRect(x,218,98,19,4,c);tft_.setTextColor(WHITE);tft_.setTextSize(1);tft_.setCursor(x+34,224);tft_.print(labels[i]);}}
 void SmartGaugeUI::changeSetting(int d){
   if(!moreSetup_){
     if(settingCursor_==0)skin_=(skin_+1)%3;
