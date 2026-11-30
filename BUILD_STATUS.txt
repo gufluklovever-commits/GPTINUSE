@@ -1,7 +1,0 @@
-SmartGauge UI CYD - Transparent Panel Revision
-
-- Removed opaque fills from gauge data cards, the SKIN3 MAP frame, and Setup setting rows so the page background artwork remains visible through those areas.
-- Kept neon borders, double outlines, map data cells, adjustment buttons, DTC action buttons, and bottom navigation controls filled/outlined where needed for contrast and touch affordance.
-- Changed text on transparent panels to foreground-only TFT_eSPI text rendering so glyph backgrounds do not paint opaque rectangles over the artwork.
-- Dark Circuit, Carbon Tech, and Cyber Grid background patterns remain unchanged.
-- ZIP/source structure checked; PlatformIO compile and physical TFT/touch testing have NOT been performed in this environment.
